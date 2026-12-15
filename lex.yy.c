@@ -455,12 +455,15 @@ int yy_flex_debug = 0;
 #define YY_RESTORE_YY_MORE_OFFSET
 char *yytext;
 #line 1 "flex.l"
-#line 4 "flex.l"
+#line 5 "flex.l"
 #include "bison.tab.h"
 #include <cstdlib>
 #include <cstring>
-#line 463 "lex.yy.c"
-#line 464 "lex.yy.c"
+#include <iostream>
+
+using namespace std;
+#line 466 "lex.yy.c"
+#line 467 "lex.yy.c"
 
 #define INITIAL 0
 
@@ -677,10 +680,10 @@ YY_DECL
 		}
 
 	{
-#line 9 "flex.l"
+#line 13 "flex.l"
 
 
-#line 684 "lex.yy.c"
+#line 687 "lex.yy.c"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -739,27 +742,35 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 11 "flex.l"
-{ return ADD; }
+#line 15 "flex.l"
+{
+    return ADD;
+}
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 13 "flex.l"
-{ return SHOW; }
+#line 19 "flex.l"
+{
+    return SHOW;
+}
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 15 "flex.l"
-{ return TOTAL; }
+#line 23 "flex.l"
+{
+    return TOTAL;
+}
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 17 "flex.l"
-{ return LIST; }
+#line 27 "flex.l"
+{
+    return LIST;
+}
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 19 "flex.l"
+#line 31 "flex.l"
 {
     yylval.str = strdup(yytext);
     return CATEGORY;
@@ -767,7 +778,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 24 "flex.l"
+#line 36 "flex.l"
 {
     yylval.num = atoi(yytext);
     return NUMBER;
@@ -775,26 +786,35 @@ YY_RULE_SETUP
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 29 "flex.l"
-{ /* Ignore spaces and tabs */ }
+#line 41 "flex.l"
+{
+    /* Ignore spaces and tabs */
+}
 	YY_BREAK
 case 8:
 /* rule 8 can match eol */
 YY_RULE_SETUP
-#line 31 "flex.l"
-{ return EOL; }
+#line 45 "flex.l"
+{
+    return EOL;
+}
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 33 "flex.l"
-{ return yytext[0]; }
+#line 49 "flex.l"
+{
+    cout << "Lexical Error: Invalid character '"
+         << yytext[0] << "'" << endl;
+
+    return yytext[0];
+}
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 35 "flex.l"
+#line 56 "flex.l"
 ECHO;
 	YY_BREAK
-#line 798 "lex.yy.c"
+#line 818 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1799,5 +1819,6 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 35 "flex.l"
+#line 56 "flex.l"
+
 

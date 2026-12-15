@@ -1,3 +1,4 @@
+
 %{
 #include <iostream>
 using namespace std;
@@ -10,6 +11,8 @@ void showCategory(char* category);
 void showTotal();
 void listExpenses();
 %}
+
+%define parse.error detailed
 
 %union {
     int num;
@@ -33,7 +36,20 @@ Lines : Lines Line
 
 Line : ADD CATEGORY NUMBER EOL
        {
-           addExpense($2, $3);
+           if ($3 <= 0)
+           {
+               cout << "Error: Amount must be greater than zero!" << endl;
+           }
+           else
+           {
+               addExpense($2, $3);
+           }
+       }
+     ;
+
+Line : ADD CATEGORY '-' NUMBER EOL
+       {
+           cout << "Error: Negative amount is not allowed!" << endl;
        }
      ;
 
@@ -56,6 +72,15 @@ Line : LIST EOL
      ;
 
 Line : EOL
+     ;
+
+Line : error EOL
+       {
+           cout << "Error: Invalid command or syntax!" << endl;
+           cout << "Please use ADD, SHOW, TOTAL, or LIST." << endl;
+
+           yyerrok;
+       }
      ;
 
 %%

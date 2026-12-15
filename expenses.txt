@@ -1,1 +1,5 @@
 food|250
+food|250
+traffic|50
+semfee|10000
+food|250

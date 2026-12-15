@@ -1,20 +1,32 @@
+
 %option noyywrap
 
 %{
 #include "bison.tab.h"
 #include <cstdlib>
 #include <cstring>
+#include <iostream>
+
+using namespace std;
 %}
 
 %%
 
-[aA][dD][dD]       { return ADD; }
+[aA][dD][dD] {
+    return ADD;
+}
 
-[sS][hH][oO][wW]   { return SHOW; }
+[sS][hH][oO][wW] {
+    return SHOW;
+}
 
-[tT][oO][tT][aA][lL] { return TOTAL; }
+[tT][oO][tT][aA][lL] {
+    return TOTAL;
+}
 
-[lL][iI][sS][tT]   { return LIST; }
+[lL][iI][sS][tT] {
+    return LIST;
+}
 
 [a-zA-Z]+ {
     yylval.str = strdup(yytext);
@@ -26,10 +38,19 @@
     return NUMBER;
 }
 
-[ \t]+   { /* Ignore spaces and tabs */ }
+[ \t]+ {
+    /* Ignore spaces and tabs */
+}
 
-\n       { return EOL; }
+\n {
+    return EOL;
+}
 
-.        { return yytext[0]; }
+. {
+    cout << "Lexical Error: Invalid character '"
+         << yytext[0] << "'" << endl;
+
+    return yytext[0];
+}
 
 %%

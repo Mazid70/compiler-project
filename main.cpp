@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -35,8 +36,13 @@ void addExpense(char *category, int amount)
 {
   ofstream file(FILE_NAME, ios::app);
 
-  file << category << "|" << amount << endl;
+  if (!file)
+  {
+    cout << "Error: Unable to open expense file!" << endl;
+    return;
+  }
 
+  file << category << "|" << amount << endl;
   file.close();
 
   totalExpense += amount;
@@ -135,14 +141,14 @@ int main()
   loadExpenses();
 
   cout << "\n================================" << endl;
-  cout << "       EXPENSE TRACKER" << endl;
+  cout << "  SMART EXPENSE ANALYZER" << endl;
   cout << "================================" << endl;
 
   cout << "\nAvailable Commands:" << endl;
-  cout << "add food 250" << endl;
-  cout << "show food" << endl;
-  cout << "total" << endl;
-  cout << "list" << endl;
+  cout << "ADD food 250" << endl;
+  cout << "SHOW food" << endl;
+  cout << "TOTAL" << endl;
+  cout << "LIST" << endl;
 
   cout << "\nPress Ctrl+D to finish input." << endl;
   cout << "--------------------------------" << endl;
